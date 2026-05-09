@@ -33,11 +33,11 @@ if (themeToggle) {
 
 const projects = [
     {
-        title: "Personal Portfolio",
+        title: "Graph Theory & Stem Cell Modeling",
         description:
-            "This very page — built from scratch using semantic HTML, CSS Grid + custom properties, and vanilla JavaScript. My first lab in the cohort.",
-        link: "#",
-        tags: ["HTML", "CSS", "JavaScript"],
+            "Developed C++ models to analyze biological networks with 100+ simulated node simulated node structures using graph theory.",
+        link: "https://github.com/JiaxinLei0325",
+        tags: ["C++", "Java", "ImageJ","Fiji"],
     },
     // {
     //     title: "Next Project",
@@ -46,6 +46,8 @@ const projects = [
     //     tags: ["JavaScript"],
     // },
 ];
+
+
 
 const grid = document.querySelector("#projects-grid");
 
