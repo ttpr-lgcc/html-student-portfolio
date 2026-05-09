@@ -1,4 +1,4 @@
-/* ============================================
+#about/* ============================================
    PORTFOLIO STYLES
    Light mode by default, dark mode via .dark-mode
    on the <body>. Both palettes are defined as
@@ -149,6 +149,8 @@ a:focus-visible {
     display: block;
     margin-left: auto;
     margin-right: auto;
+    object-fit: cover;
+    object-position: center;
 }
 
 .hero__name {
@@ -298,3 +300,47 @@ footer {
         padding: 3rem 1.25rem;
     }
 }
+
+/* ---- Resume download link ---- */
+
+.contact-actions {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* ---- Resume section ---- */
+
+.resume {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 1.05rem;
+}
+
+.resume a {
+    font-weight: 500;
+}
+
+.resume-button {
+    display: inline-block;
+    margin-top: 0.5rem;
+    background-color: var(--accent);
+    color: white;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 0.7rem 1.1rem;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.resume-button:hover {
+    background-color: var(--accent-hover);
+    color: white;
+    transform: translateY(-2px);
+    border-bottom-color: var(--accent-hover);
+}
+
