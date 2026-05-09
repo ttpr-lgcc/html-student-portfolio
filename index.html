@@ -4,89 +4,148 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>[Your Name] — Aspiring Developer</title>
+    <title>Tashi Dolma — Cybersecurity & Network Engineering</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-    <header class="hero">
-        <nav class="nav">
-            <span class="nav__logo">&lt;YN /&gt;</span>
-            <div class="nav__links">
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#contact">Contact</a>
-                <button id="theme-toggle" aria-label="Toggle light and dark mode">🌙</button>
-            </div>
-        </nav>
+<header class="hero">
+    <nav class="nav">
+        <span class="nav__logo">&lt;Tashi /&gt;</span>
 
-        <div class="hero__content">
-            <img class="hero__avatar"
-                 src="avatar.svg"
-                 alt="Avatar showing the initials of [Your Name]"
-                 width="140" height="140">
-            <h1 class="hero__name">[Your Name]</h1>
-            <p class="hero__tagline">
-                Aspiring full-stack developer learning to build for the web — one commit at a time.
+        <div class="nav__links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+            <button id="theme-toggle">🌙</button>
+        </div>
+    </nav>
+
+    <div class="hero__content">
+        <img class="hero__avatar" src="avatar.svg" alt="Tashi Dolma avatar">
+
+        <h1 class="hero__name">Tashi Dolma</h1>
+
+        <p class="hero__tagline">
+            Cybersecurity student specializing in SOC systems, network security, and ethical hacking.
+        </p>
+    </div>
+</header>
+
+<main>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+    <h2>About Me</h2>
+    <p>
+        I am an international cybersecurity student from Nepal currently studying in the United States.
+        I focus on building real-world security systems, understanding how attackers think, and designing
+        defenses that scale.
+    </p>
+
+    <p>
+        My interests include SOC architecture, intrusion detection systems, network automation, and hardware-based security projects.
+    </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+    <h2>Skills</h2>
+
+    <ul class="skills">
+        <li>HTML / CSS / JavaScript</li>
+        <li>Linux (Ubuntu)</li>
+        <li>Networking (TCP/IP, DNS, DHCP)</li>
+        <li>Wireshark Packet Analysis</li>
+        <li>Wazuh SIEM</li>
+        <li>Log Analysis & Threat Detection</li>
+        <li>Docker Basics</li>
+        <li>Git & GitHub</li>
+        <li>Python (basic scripting)</li>
+        <li>Arduino (C/C++)</li>
+    </ul>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+    <h2>Projects</h2>
+
+    <div class="projects">
+
+        <div class="project-card">
+            <h3>Cyber-Resilient Banking SOC (Wazuh Project)</h3>
+            <p>
+                Built a Security Operations Center using Wazuh to monitor real-time attacks,
+                detect anomalies, and analyze logs from simulated banking infrastructure.
+                Achieved high detection accuracy with low response latency.
             </p>
         </div>
-    </header>
 
-    <main>
-        <section id="about" class="section">
-            <h2>About Me</h2>
+        <div class="project-card">
+            <h3>LAN Cache / Proxy Server Lab</h3>
             <p>
-                Hi! I'm [Your Name], a student in the TTP cohort. I'm currently
-                deep in HTML, CSS, and JavaScript fundamentals, with React, Node, and
-                the rest of the stack on the road ahead. I like building things
-                that are simple, accessible, and a little bit playful.
+                Designed and tested a local caching proxy system using Docker to optimize network
+                traffic and reduce bandwidth usage in a simulated enterprise environment.
             </p>
+        </div>
+
+        <div class="project-card">
+            <h3>Arduino Robotic System</h3>
             <p>
-                Outside of code: <em>[your hobbies / interests / what makes you, you]</em>.
+                Developed an Arduino-based robotics project using sensors and microcontrollers
+                to automate movement and response logic. Focused on embedded systems and hardware control.
             </p>
-        </section>
+        </div>
 
-        <section id="skills" class="section">
-            <h2>Skills</h2>
-            <p>Tools and technologies I've worked with so far:</p>
-            <ul class="skills">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-                <li>DOM APIs</li>
-                <li>Git &amp; GitHub</li>
-                <li>Responsive Design</li>
-                <li>VS Code</li>
-            </ul>
-        </section>
+        <div class="project-card">
+            <h3>CTF Security Practice Labs</h3>
+            <p>
+                Practiced Capture The Flag challenges involving cryptography, web exploitation,
+                and basic reverse engineering to strengthen offensive security skills.
+            </p>
+        </div>
 
-        <section id="projects" class="section">
-            <h2>Projects</h2>
-            <p>A growing collection of things I've built while learning.</p>
-            <div id="projects-grid" class="projects"></div>
-        </section>
+    </div>
+</section>
 
-        <section id="contact" class="section">
-            <h2>Contact</h2>
-            <p>The best ways to reach me:</p>
-            <ul class="contact">
-                <li>📧 <a href="mailto:you@example.com">you@example.com</a></li>
-                <li>🐙 <a href="https://github.com/yourusername" target="_blank" rel="noopener">github.com/yourusername</a></li>
-                <li>💼 <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">linkedin.com/in/yourusername</a></li>
-            </ul>
-        </section>
-    </main>
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+    <h2>Experience & Learning</h2>
 
-    <footer>
-        <p>&copy; <span id="year"></span> [Your Name]. Built from scratch.</p>
-    </footer>
+    <ul>
+        <li>LaGuardia Community College — Cybersecurity Major</li>
+        <li>30+ Credits Completed</li>
+        <li>Active in CTF competitions</li>
+        <li>Built multiple Linux-based security labs</li>
+    </ul>
+</section>
 
-    <script src="script.js"></script>
+<!-- CONTACT -->
+<section id="contact" class="section">
+    <h2>Contact</h2>
+
+    <ul class="contact">
+        <li>📧 <a href="mailto:tashi@example.com">tashi@example.com</a></li>
+        <li>🐙 <a href="https://github.com/yourusername">GitHub</a></li>
+        <li>💼 <a href="https://linkedin.com">LinkedIn</a></li>
+    </ul>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; <span id="year"></span> Tashi Dolma — Built with HTML, CSS & JavaScript</p>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
