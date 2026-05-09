@@ -25,11 +25,6 @@ if (themeToggle) {
 }
 
 
-// ============================================
-// PROJECTS — rendered from a JS array
-// ============================================
-// To add a new project, just push another object
-// into this array. The DOM is built from it below.
 
 const projects = [
     {
@@ -39,12 +34,18 @@ const projects = [
         link: "#",
         tags: ["HTML", "CSS", "JavaScript"],
     },
-    // {
-    //     title: "Next Project",
-    //     description: "Coming soon — I'll add the next thing I build right here.",
-    //     link: "https://github.com/yourusername/next-project",
-    //     tags: ["JavaScript"],
-    // },
+    {
+        title: "Latin Translator",
+        description: "Changing what ever word given into latin word",
+        link: "https://github.com/tenzedorjay/js-pigLatin-lagcc-002",
+        tags: ["JavaScript"],
+    }, 
+      {
+        title: "Magazine Design",
+        description: "Designed a Kendrick album",
+        link: "https://github.com/tenzedorjay/Magazine-Design-2",
+        tags: ["JavaScript"],
+    },
 ];
 
 const grid = document.querySelector("#projects-grid");
