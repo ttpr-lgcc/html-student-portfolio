@@ -1,55 +1,76 @@
 // ============================================
-// PORTFOLIO SCRIPT
+// PORTFOLIO SCRIPT — FINAL VERSION
 // ============================================
 
-console.log("Portfolio script loaded ✅");
+console.log("Portfolio script loaded successfully 🚀");
 
 
 // ============================================
 // DARK MODE TOGGLE
 // ============================================
-// Toggles a `dark-mode` class on <body>. The CSS
-// variables in styles.css do all the visual work.
 
 const themeToggle = document.querySelector("#theme-toggle");
 
 if (themeToggle) {
     themeToggle.addEventListener("click", () => {
         document.body.classList.toggle("dark-mode");
+
         const isDark = document.body.classList.contains("dark-mode");
+
+        // update icon
         themeToggle.textContent = isDark ? "☀️" : "🌙";
-        console.log(`Theme toggled → ${isDark ? "dark" : "light"}`);
+
+        console.log(`Theme switched to: ${isDark ? "Dark Mode" : "Light Mode"}`);
     });
-} else {
-    console.warn("No #theme-toggle button found.");
 }
 
 
 // ============================================
-// PROJECTS — rendered from a JS array
+// PROJECTS DATA (REAL PROJECTS)
 // ============================================
-// To add a new project, just push another object
-// into this array. The DOM is built from it below.
 
 const projects = [
     {
-        title: "Personal Portfolio",
+        title: "Cyber-Resilient Banking SOC (Wazuh)",
         description:
-            "This very page — built from scratch using semantic HTML, CSS Grid + custom properties, and vanilla JavaScript. My first lab in the cohort.",
+            "Built a Security Operations Center using Wazuh SIEM to detect and respond to simulated cyber attacks with real-time alerting and log analysis.",
         link: "#",
-        tags: ["HTML", "CSS", "JavaScript"],
+        tags: ["Cybersecurity", "Wazuh", "SIEM", "Linux"],
     },
-    // {
-    //     title: "Next Project",
-    //     description: "Coming soon — I'll add the next thing I build right here.",
-    //     link: "https://github.com/yourusername/next-project",
-    //     tags: ["JavaScript"],
-    // },
+    {
+        title: "LAN Cache / Proxy Server",
+        description:
+            "Designed a Docker-based LAN caching system to reduce bandwidth usage and optimize network performance in a simulated environment.",
+        link: "#",
+        tags: ["Networking", "Docker", "Linux", "Proxy"],
+    },
+    {
+        title: "Arduino Robotics Project",
+        description:
+            "Developed an Arduino-based robot using sensors and microcontrollers to automate movement and respond to environmental inputs.",
+        link: "#",
+        tags: ["Arduino", "Embedded Systems", "C++"],
+    },
+    {
+        title: "CTF Security Labs",
+        description:
+            "Completed Capture The Flag challenges involving cryptography, web exploitation, and system vulnerabilities.",
+        link: "#",
+        tags: ["CTF", "Ethical Hacking", "Security"],
+    }
 ];
+
+
+// ============================================
+// RENDER PROJECTS TO DOM
+// ============================================
 
 const grid = document.querySelector("#projects-grid");
 
 if (grid) {
+    // clear existing content (important if re-rendering)
+    grid.innerHTML = "";
+
     projects.forEach((project) => {
         const card = document.createElement("article");
         card.className = "project-card";
@@ -60,23 +81,43 @@ if (grid) {
         const description = document.createElement("p");
         description.textContent = project.description;
 
+        // TAGS
         const tagList = document.createElement("div");
         tagList.className = "project-card__tags";
-        project.tags.forEach((label) => {
+
+        project.tags.forEach((tagText) => {
             const tag = document.createElement("span");
             tag.className = "project-card__tag";
-            tag.textContent = label;
+            tag.textContent = tagText;
             tagList.appendChild(tag);
         });
 
-        const link = document.createElement("a");
-        link.className = "project-card__link";
-        link.href = project.link;
-        link.textContent = "View project →";
+        // LINK (only if real link exists)
+        let linkEl = null;
+        if (project.link && project.link !== "#") {
+            linkEl = document.createElement("a");
+            linkEl.href = project.link;
+            linkEl.target = "_blank";
+            linkEl.rel = "noopener noreferrer";
+            linkEl.className = "project-card__link";
+            linkEl.textContent = "View project →";
+        }
 
-        card.append(title, description, tagList, link);
+        // assemble card
+        card.appendChild(title);
+        card.appendChild(description);
+        card.appendChild(tagList);
+
+        if (linkEl) {
+            card.appendChild(linkEl);
+        }
+
         grid.appendChild(card);
     });
+
+    console.log(`Rendered ${projects.length} projects`);
+} else {
+    console.warn("No #projects-grid found in HTML.");
 }
 
 
@@ -85,6 +126,17 @@ if (grid) {
 // ============================================
 
 const yearEl = document.querySelector("#year");
+
 if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
 }
+
+
+// ============================================
+// EXTRA (OPTIONAL DEBUG / PERSONAL TOUCH)
+// ============================================
+
+// simple fun interaction (safe + optional)
+document.addEventListener("DOMContentLoaded", () => {
+    console.log("DOM fully loaded and parsed ✅");
+});
