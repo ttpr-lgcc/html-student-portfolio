@@ -33,18 +33,26 @@ if (themeToggle) {
 
 const projects = [
     {
-        title: "Personal Portfolio",
+        title: "Personal Portfolio Website",
         description:
-            "This very page — built from scratch using semantic HTML, CSS Grid + custom properties, and vanilla JavaScript. My first lab in the cohort.",
-        link: "#",
-        tags: ["HTML", "CSS", "JavaScript"],
+            "A responsive one-page portfolio built with semantic HTML, custom CSS, and vanilla JavaScript. The site includes a professional profile section, skills, projects, contact links, resume download, and a light/dark mode toggle.",
+        link: "https://liman-alam.github.io/html-student-portfolio/",
+        tags: ["HTML", "CSS", "JavaScript", "Responsive Design"],
     },
-    // {
-    //     title: "Next Project",
-    //     description: "Coming soon — I'll add the next thing I build right here.",
-    //     link: "https://github.com/yourusername/next-project",
-    //     tags: ["JavaScript"],
-    // },
+    {
+        title: "Full-Stack Web Development Bootcamp Projects",
+        description:
+            "A collection of projects built through the Tech Talent Pipeline Residency Web Development Bootcamp, focusing on JavaScript, React, Node.js, Express, PostgreSQL, Git, and collaborative development workflows.",
+        link: "https://github.com/liman-alam",
+        tags: ["React", "Node.js", "Express", "PostgreSQL", "GitHub"],
+    },
+    {
+        title: "Python Projects Collection",
+        description:
+            "A collection of beginner-to-intermediate Python projects that helped me strengthen my programming fundamentals, problem-solving skills, control flow, functions, data structures, and clean coding habits.",
+        link: "https://github.com/liman-alam/Python_Projects",
+        tags: ["Python", "Problem Solving", "Functions", "Data Structures"],
+    },
 ];
 
 const grid = document.querySelector("#projects-grid");
