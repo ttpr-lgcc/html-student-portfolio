@@ -4,87 +4,159 @@
 
 console.log("Portfolio script loaded ✅");
 
-
 // ============================================
 // DARK MODE TOGGLE
 // ============================================
-// Toggles a `dark-mode` class on <body>. The CSS
-// variables in styles.css do all the visual work.
 
 const themeToggle = document.querySelector("#theme-toggle");
 
 if (themeToggle) {
+
     themeToggle.addEventListener("click", () => {
+
         document.body.classList.toggle("dark-mode");
-        const isDark = document.body.classList.contains("dark-mode");
-        themeToggle.textContent = isDark ? "☀️" : "🌙";
-        console.log(`Theme toggled → ${isDark ? "dark" : "light"}`);
+
+        const isDark =
+            document.body.classList.contains("dark-mode");
+
+        themeToggle.textContent =
+            isDark ? "☀️" : "🌙";
+
+        console.log(
+            `Theme toggled → ${isDark ? "dark" : "light"}`
+        );
     });
+
 } else {
+
     console.warn("No #theme-toggle button found.");
+
 }
 
-
 // ============================================
-// PROJECTS — rendered from a JS array
+// PROJECTS
 // ============================================
-// To add a new project, just push another object
-// into this array. The DOM is built from it below.
 
 const projects = [
+
     {
         title: "Personal Portfolio",
+
         description:
-            "This very page — built from scratch using semantic HTML, CSS Grid + custom properties, and vanilla JavaScript. My first lab in the cohort.",
-        link: "#",
+            "This portfolio website was built from scratch using semantic HTML, CSS, and vanilla JavaScript.",
+
+        link: "https://github.com/Jonathon10",
+
         tags: ["HTML", "CSS", "JavaScript"],
     },
-    // {
-    //     title: "Next Project",
-    //     description: "Coming soon — I'll add the next thing I build right here.",
-    //     link: "https://github.com/yourusername/next-project",
-    //     tags: ["JavaScript"],
-    // },
+
+    {
+        title: "CUNYConnect",
+
+        description:
+            "A student-focused mobile app with advising, events, jobs, and Blackboard integration.",
+
+        link: "https://github.com/Jonathon10",
+
+        tags: ["React Native", "JavaScript", "Mobile App"],
+    },
+
+    {
+        title: "Class Lab Project",
+
+        description:
+            "A web development project created while learning DOM manipulation and responsive design.",
+
+        link: "https://github.com/Jonathon10",
+
+        tags: ["DOM", "GitHub", "Web Development"],
+    },
 ];
+
+// ============================================
+// RENDER PROJECTS
+// ============================================
 
 const grid = document.querySelector("#projects-grid");
 
 if (grid) {
+
     projects.forEach((project) => {
-        const card = document.createElement("article");
+
+        const card =
+            document.createElement("article");
+
         card.className = "project-card";
 
-        const title = document.createElement("h3");
+        const title =
+            document.createElement("h3");
+
         title.textContent = project.title;
 
-        const description = document.createElement("p");
-        description.textContent = project.description;
+        const description =
+            document.createElement("p");
 
-        const tagList = document.createElement("div");
-        tagList.className = "project-card__tags";
+        description.textContent =
+            project.description;
+
+        const tagList =
+            document.createElement("div");
+
+        tagList.className =
+            "project-card__tags";
+
         project.tags.forEach((label) => {
-            const tag = document.createElement("span");
-            tag.className = "project-card__tag";
+
+            const tag =
+                document.createElement("span");
+
+            tag.className =
+                "project-card__tag";
+
             tag.textContent = label;
+
             tagList.appendChild(tag);
+
         });
 
-        const link = document.createElement("a");
-        link.className = "project-card__link";
+        const link =
+            document.createElement("a");
+
+        link.className =
+            "project-card__link";
+
         link.href = project.link;
-        link.textContent = "View project →";
 
-        card.append(title, description, tagList, link);
+        link.textContent =
+            "View project →";
+
+        link.target = "_blank";
+
+        link.rel = "noopener";
+
+        card.append(
+            title,
+            description,
+            tagList,
+            link
+        );
+
         grid.appendChild(card);
-    });
-}
 
+    });
+
+}
 
 // ============================================
 // FOOTER YEAR
 // ============================================
 
-const yearEl = document.querySelector("#year");
+const yearEl =
+    document.querySelector("#year");
+
 if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
+
+    yearEl.textContent =
+        new Date().getFullYear();
+
 }
