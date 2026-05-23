@@ -3,20 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Thinhinane Zadi — Aspiring AI Engineer</title>
+    <title>Thinhinane Zadi — AI Researcher & Future ML Engineer</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
+    <div class="background-glow"></div>
+    <div class="cursor-glow" id="cursor-glow"></div>
 
     <header class="hero">
         <nav class="nav">
-            <span class="nav__logo">&lt;TZ&gt;</span>
+            <a href="#" class="nav__brand">
+                <span class="nav__mark">TZ</span>
+                <span class="nav__brand-text">Tina.dev</span>
+            </a>
+
             <div class="nav__links">
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
@@ -27,27 +33,37 @@
         </nav>
 
         <div class="hero__content">
-            <img class="hero__avatar"
-                 src="Tina.jpeg"
-                 alt="Portrait of Thinhinane Zadi"
-                 width="140" height="140">
-                 <p class="hero__eyebrow">
-                    Computer Science Student • AI Researcher • Future ML Engineer
-                </p>
-            <h1 class="hero__name">Thinhinane Zadi</h1>
-            <p class="hero__tagline">
-                Future AI engineer building intelligent and impactful technology.
+            <div class="hero__image-wrap">
+                <img class="hero__avatar"
+                     src="Tina.jpeg"
+                     alt="Portrait of Thinhinane Zadi">
+            </div>
+
+            <p class="hero__eyebrow">
+                Computer Science Student • AI Researcher • Future ML Engineer
             </p>
+
+            <h1 class="hero__name">Thinhinane Zadi</h1>
+
+            <p class="hero__tagline">
+                Building intelligent, human-centered AI systems with research, code, and creativity.
+            </p>
+
+            <div class="hero__buttons">
+                <a href="#projects" class="button button-primary">View Projects</a>
+                <a href="research.html" class="button button-secondary">Research Work</a>
+            </div>
         </div>
     </header>
 
     <main>
-        <section id="about" class="section">
+        <section id="about" class="section reveal">
+            <p class="section-label">01 • About</p>
             <h2>About Me</h2>
             <p>
-                Hi! I'm Tina, a Computer Science student passionate about AI engineering,
+                Hi, I’m Tina, a Computer Science student passionate about AI engineering,
                 machine learning, robotics, and data-driven technology. I enjoy building
-                projects that combine creativity, problem solving, and real-world impact.
+                projects that combine creativity, problem-solving, and real-world impact.
             </p>
             <p>
                 My experience includes AI object detection research, hackathon projects,
@@ -55,22 +71,23 @@
                 I’m especially interested in computer vision, intelligent systems, and the
                 future of human-centered AI.
             </p>
-
             <p>
                 Outside of tech, I enjoy cooking, anime, traveling, learning languages,
                 and exploring new ideas that inspire creativity and innovation.
             </p>
         </section>
 
-        <section id="skills" class="section">
+        <section id="skills" class="section reveal">
+            <p class="section-label">02 • Skills</p>
             <h2>Skills</h2>
-            <p>Tools and technologies I've worked with so far:</p>
+            <p>Tools and technologies I’ve worked with so far:</p>
+
             <ul class="skills">
                 <li>HTML</li>
                 <li>CSS</li>
                 <li>JavaScript</li>
                 <li>DOM APIs</li>
-                <li>Git &amp; GitHub</li>
+                <li>Git & GitHub</li>
                 <li>Responsive Design</li>
                 <li>VS Code</li>
                 <li>Python</li>
@@ -81,15 +98,19 @@
             </ul>
         </section>
 
-        <section id="projects" class="section">
+        <section id="projects" class="section reveal">
+            <p class="section-label">03 • Projects</p>
             <h2>Projects</h2>
-            <p>A growing collection of things I've built while learning.</p>
+            <p>A growing collection of things I’ve built while learning, researching, and creating.</p>
+
             <div id="projects-grid" class="projects"></div>
         </section>
 
-        <section id="contact" class="section">
+        <section id="contact" class="section reveal">
+            <p class="section-label">04 • Contact</p>
             <h2>Contact</h2>
             <p>The best ways to reach me:</p>
+
             <ul class="contact">
                 <li>📧 <a href="mailto:zaditinhinane@gmail.com">zaditinhinane@gmail.com</a></li>
                 <li>🐙 <a href="https://github.com/ThinhinaneZadi" target="_blank" rel="noopener">github.com/ThinhinaneZadi</a></li>
@@ -100,7 +121,6 @@
 
     <footer>
         <p>&copy; <span id="year"></span> Thinhinane Zadi. Building toward the future of AI and intelligent systems.</p>
-        <a href="#projects" class="hero-button">View My Projects</a>
     </footer>
 
     <script src="script.js"></script>

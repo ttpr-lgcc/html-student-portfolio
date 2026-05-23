@@ -1,35 +1,30 @@
-// ============================================
-// PORTFOLIO SCRIPT
-// ============================================
-
-console.log("Portfolio script loaded ✅");
-
-
-// ============================================
-// DARK MODE TOGGLE
-// ============================================
-// Toggles a `dark-mode` class on <body>. The CSS
-// variables in styles.css do all the visual work.
+console.log("Tina's portfolio loaded successfully ✨");
 
 const themeToggle = document.querySelector("#theme-toggle");
+const yearEl = document.querySelector("#year");
+const cursorGlow = document.querySelector("#cursor-glow");
+
+if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+}
 
 if (themeToggle) {
     themeToggle.addEventListener("click", () => {
-        document.body.classList.toggle("dark-mode");
-        const isDark = document.body.classList.contains("dark-mode");
-        themeToggle.textContent = isDark ? "☀️" : "🌙";
-        console.log(`Theme toggled → ${isDark ? "dark" : "light"}`);
+        document.body.classList.toggle("light");
+
+        const isLight = document.body.classList.contains("light");
+        themeToggle.textContent = isLight ? "☀️" : "🌙";
+
+        console.log(`Theme toggled → ${isLight ? "light" : "dark"}`);
     });
-} else {
-    console.warn("No #theme-toggle button found.");
 }
 
-
-// ============================================
-// PROJECTS — rendered from a JS array
-// ============================================
-// To add a new project, just push another object
-// into this array. The DOM is built from it below.
+if (cursorGlow) {
+    window.addEventListener("mousemove", (event) => {
+        cursorGlow.style.left = `${event.clientX}px`;
+        cursorGlow.style.top = `${event.clientY}px`;
+    });
+}
 
 const projects = [
     {
@@ -52,7 +47,7 @@ const projects = [
             "A research project comparing object detection models such as YOLOv8, SSD, RetinaNet, Faster R-CNN, and DETR for speed, memory, energy use, and CPU-only deployment.",
         link: "research.html",
         tags: ["AI", "Computer Vision", "Python"],
-},
+    },
     {
         title: "Personal Portfolio",
         description:
@@ -77,6 +72,7 @@ if (grid) {
 
         const tagList = document.createElement("div");
         tagList.className = "project-card__tags";
+
         project.tags.forEach((label) => {
             const tag = document.createElement("span");
             tag.className = "project-card__tag";
@@ -88,20 +84,29 @@ if (grid) {
         link.className = "project-card__link";
         link.href = project.link;
         link.textContent = "View project →";
-        link.target = "_blank";
-        link.rel = "noopener";
+
+        if (project.link !== "#") {
+            link.target = "_blank";
+            link.rel = "noopener";
+        }
 
         card.append(title, description, tagList, link);
         grid.appendChild(card);
     });
 }
 
+const revealElements = document.querySelectorAll(".reveal");
 
-// ============================================
-// FOOTER YEAR
-// ============================================
+const revealOnScroll = () => {
+    revealElements.forEach((element) => {
+        const elementTop = element.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
 
-const yearEl = document.querySelector("#year");
-if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-}
+        if (elementTop < windowHeight - 100) {
+            element.classList.add("visible");
+        }
+    });
+};
+
+window.addEventListener("scroll", revealOnScroll);
+revealOnScroll();
